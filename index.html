@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Roteiro SP Dezembro 2026 - República & Paulista</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .card-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        
+        /* Animação suave para troca de opções */
+        .option-panel {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen pb-28">
+
+    <!-- Header / Hero Section -->
+    <header class="relative bg-gradient-to-b from-gray-900 to-gray-950 pt-6 pb-7 px-5 rounded-b-3xl border-b border-gray-800 shadow-2xl">
+        <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
+            <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Itamarati+Av+Vieira+de+Carvalho+Republica+Sao+Paulo" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition">
+                <i class="fa-solid fa-hotel"></i> Hotel Itamarati (República) <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i>
+            </a>
+            <span class="text-xs text-gray-400 font-semibold bg-gray-900 px-2.5 py-1 rounded-full border border-gray-800">18 a 20 Dez, 2026</span>
+        </div>
+        
+        <h1 class="text-2xl font-extrabold tracking-tight text-white mb-1">
+            São Paulo <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-400 to-emerald-400">Edição Paulista & Centro</span>
+        </h1>
+        <p class="text-xs text-gray-400 leading-relaxed">
+            Café da manhã no hotel incluso • 89ºC Coffee Station • Lámen • Starbucks • Paulista & Centro.
+        </p>
+
+        <!-- Progress Tracker -->
+        <div class="mt-5 bg-gray-900/90 p-3.5 rounded-2xl border border-gray-800 shadow-inner">
+            <div class="flex justify-between items-center text-xs mb-1.5">
+                <span class="font-medium text-gray-300"><i class="fa-solid fa-list-check text-emerald-400 mr-1.5"></i> Roteiro Concluído</span>
+                <span id="progress-text" class="font-bold text-amber-400">0% (0/11)</span>
+            </div>
+            <div class="w-full bg-gray-800 h-2.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 h-full w-0 transition-all duration-500 rounded-full"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="sticky top-0 z-50 bg-gray-950/90 card-blur border-b border-gray-800/80 py-3 px-4 my-2">
+        <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar">
+            <button onclick="switchTab('sexta')" id="tab-sexta" class="tab-btn flex-1 min-w-[100px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-center border border-gray-800 bg-gray-900 text-gray-400">
+                Sexta (18/12)
+            </button>
+            <button onclick="switchTab('sabado')" id="tab-sabado" class="tab-btn flex-1 min-w-[100px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-center border border-red-500/50 bg-red-500/20 text-red-400">
+                Sábado (19/12)
+            </button>
+            <button onclick="switchTab('domingo')" id="tab-domingo" class="tab-btn flex-1 min-w-[100px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-center border border-gray-800 bg-gray-900 text-gray-400">
+                Domingo (20/12)
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="px-4 pt-2 max-w-xl mx-auto">
+
+        <!-- ================= SEXTA-FEIRA ================= -->
+        <section id="content-sexta" class="tab-content hidden space-y-5">
+            
+            <!-- Chegada Hotel -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="sexta-1">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <span class="bg-amber-500/10 px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-500/30">
+                                <i class="fa-solid fa-suitcase-rolling mr-1"></i> Noite • Check-in
+                            </span>
+                            <h3 class="text-lg font-bold text-white mt-2">Hotel Itamarati (República)</h3>
+                        </div>
+                        <label class="flex items-center gap-1.5 bg-gray-950/80 px-2.5 py-1.5 rounded-lg cursor-pointer border border-gray-700">
+                            <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                            <span class="text-xs font-semibold text-gray-300">Feito</span>
+                        </label>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                        Av. Vieira de Carvalho, República (pertinho do Largo do Arouche e Metrô República). Acomode-se para aproveitar o entorno a pé.
+                    </p>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Itamarati+Av+Vieira+de+Carvalho+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors shadow-md">
+                        <i class="fa-solid fa-location-arrow"></i> Seguir com GPS até o Hotel
+                    </a>
+                </div>
+            </article>
+
+            <!-- Jantar Sexta (Com Opções Alternáveis) -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="sexta-2">
+                <div class="relative h-44 w-full">
+                    <img id="img-sexta-jantar" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Jantar República" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> Noite • Jantar & Drinks
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] uppercase tracking-wider font-bold text-purple-400"><i class="fa-solid fa-sliders mr-1"></i> Escolha sua opção de jantar:</span>
+                    </div>
+
+                    <!-- Seletor de Opções -->
+                    <div class="grid grid-cols-3 gap-1.5 bg-gray-950 p-1 rounded-xl border border-gray-800 mb-3">
+                        <button onclick="selectOption('sexta-jantar', 'gato', this)" class="opt-btn-sexta-jantar py-2 px-2 rounded-lg text-[11px] font-bold bg-red-500/20 text-red-400 border border-red-500/40 transition-all">
+                            O Gato Que Ri
+                        </button>
+                        <button onclick="selectOption('sexta-jantar', 'orfeu', this)" class="opt-btn-sexta-jantar py-2 px-2 rounded-lg text-[11px] font-bold text-gray-400 hover:text-white transition-all">
+                            Orfeu (Copan)
+                        </button>
+                        <button onclick="selectOption('sexta-jantar', 'onca', this)" class="opt-btn-sexta-jantar py-2 px-2 rounded-lg text-[11px] font-bold text-gray-400 hover:text-white transition-all">
+                            Dona Onça
+                        </button>
+                    </div>
+
+                    <!-- Conteúdo Opção 1 -->
+                    <div id="opt-sexta-jantar-gato" class="opt-panel-sexta-jantar option-panel">
+                        <h3 class="text-lg font-bold text-white">Cantina O Gato Que Ri</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-utensils"></i> Clássico das Massas • Largo do Arouche</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Tradicionalíssima cantina italiana desde 1951, a apenas 2 minutos a pé do Hotel Itamarati. Ambiente acolhedor e massas artesanais.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=O+Gato+Que+Ri+Largo+do+Arouche+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Abrir GPS • O Gato Que Ri
+                        </a>
+                    </div>
+
+                    <!-- Conteúdo Opção 2 -->
+                    <div id="opt-sexta-jantar-orfeu" class="opt-panel-sexta-jantar option-panel hidden">
+                        <h3 class="text-lg font-bold text-white">Restaurante & Bar Orfeu</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-martini-glass"></i> Cozinha Brasileira & Drinks • Térreo do Copan</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Aos pés do icônico Edifício Copan (5 min a pé do hotel). Ótimo clima paulistano, petiscos, pratos brasileiros e drinks autorais.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Orfeu+Av+Ipiranga+318+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Abrir GPS • Orfeu (Copan)
+                        </a>
+                    </div>
+
+                    <!-- Conteúdo Opção 3 -->
+                    <div id="opt-sexta-jantar-onca" class="opt-panel-sexta-jantar option-panel hidden">
+                        <h3 class="text-lg font-bold text-white">Bar da Dona Onça</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-award"></i> Gastronomia Premiada • Edifício Copan</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Comandado pela chef Janaína Torres no térreo do Copan. Famoso pela galinhada, croquetes e coquetelaria clássica.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Bar+da+Dona+Onca+Edificio+Copan+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Abrir GPS • Bar da Dona Onça
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ================= SÁBADO ================= -->
+        <section id="content-sabado" class="tab-content space-y-5">
+
+            <!-- 1. 89 Coffee Station -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="sab-1">
+                <div class="relative h-44 w-full">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" alt="89 Coffee Station" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 07:30 - 08:30
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-bold text-white">89ºC Coffee Station (Liberdade)</h3>
+                    <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-mug-hot"></i> Abertura da Casa • Café Especial & Doces</p>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                        Como o hotel inclui café, belisque algo leve antes de sair ou guarde o apetite para o <em>Japanese Drip Coffee</em> e o <em>Choux Cream</em> sem filas.
+                    </p>
+                    <div class="bg-gray-950/60 p-2.5 rounded-xl border border-gray-800/80 mb-3 text-xs text-gray-400">
+                        <strong class="text-gray-200"><i class="fa-solid fa-train-subway text-amber-400 mr-1"></i> Rota:</strong> Metrô República → Sé → Liberdade (~15 min).
+                    </div>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=89C+Coffee+Station+Praca+da+Liberdade+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                        <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • 89ºC Coffee Station
+                    </a>
+                </div>
+            </article>
+
+            <!-- 2. Casa das Rosas -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="sab-2">
+                <div class="relative h-40 w-full">
+                    <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80" alt="Casa das Rosas" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 09:00 - 10:00
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-bold text-white">Casa das Rosas (Av. Paulista)</h3>
+                    <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-leaf"></i> Casarão Histórico & Jardim</p>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                        Subindo da Liberdade pela Linha Verde até a Estação Brigadeiro. Casarão clássico francês na ponta da Paulista com roseiral tranquilo pela manhã.
+                    </p>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Casa+das+Rosas+Avenida+Paulista+37+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                        <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Casa das Rosas
+                    </a>
+                </div>
+            </article>
+
+            <!-- 3. Japan House -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="sab-3">
+                <div class="relative h-40 w-full">
+                    <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80" alt="Japan House" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 10:00 - 11:15
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-bold text-white">Japan House São Paulo</h3>
+                    <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-torii-gate"></i> Cultura Contemporânea & Design • Gratuito</p>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                        Logo ao lado da Casa das Rosas (Av. Paulista, 52). Fachada icônica em madeira hinoki, exposições modernas do Japão e lojas de design exclusivo.
+                    </p>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Japan+House+Sao+Paulo+Avenida+Paulista+52" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                        <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Japan House SP
+                    </a>
+                </div>
+            </article>
+
+            <!-- 4. MASP -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="sab-4">
+                <div class="relative h-44 w-full">
+                    <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=800&q=80" alt="MASP" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 11:30 - 12:45
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-bold text-white">MASP - Museu de Arte de São Paulo</h3>
+                    <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-palette"></i> Ícone Arquitetônico & Cavaletes de Cristal</p>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                        Caminhada pela Paulista até o MASP. Reserve o ingresso antecipado para ver o acervo nos cavaletes de cristal de Lina Bo Bardi e apreciar o vão livre.
+                    </p>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=MASP+Museu+de+Arte+de+Sao+Paulo+Avenida+Paulista+1578" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                        <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • MASP
+                    </a>
+                </div>
+            </article>
+
+            <!-- 5. Almoço Lámen (COM OPÇÕES ALTERNÁVEIS) -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="sab-5">
+                <div class="relative h-44 w-full">
+                    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80" alt="Lámen Autêntico" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 13:00 - 14:30
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] uppercase tracking-wider font-bold text-purple-400"><i class="fa-solid fa-sliders mr-1"></i> Escolha a casa de Lámen:</span>
+                    </div>
+
+                    <!-- Seletor de Opções de Lámen -->
+                    <div class="grid grid-cols-3 gap-1.5 bg-gray-950 p-1 rounded-xl border border-gray-800 mb-3">
+                        <button onclick="selectOption('sab-lamen', 'jojo', this)" class="opt-btn-sab-lamen py-2 px-2 rounded-lg text-[11px] font-bold bg-red-500/20 text-red-400 border border-red-500/40 transition-all">
+                            JoJo Ramen
+                        </button>
+                        <button onclick="selectOption('sab-lamen', 'momo', this)" class="opt-btn-sab-lamen py-2 px-2 rounded-lg text-[11px] font-bold text-gray-400 hover:text-white transition-all">
+                            Momo Lamen
+                        </button>
+                        <button onclick="selectOption('sab-lamen', 'kazu', this)" class="opt-btn-sab-lamen py-2 px-2 rounded-lg text-[11px] font-bold text-gray-400 hover:text-white transition-all">
+                            Kazu / Aska
+                        </button>
+                    </div>
+
+                    <!-- Opção JoJo -->
+                    <div id="opt-sab-lamen-jojo" class="opt-panel-sab-lamen option-panel">
+                        <h3 class="text-lg font-bold text-white">JoJo Ramen (Paraíso / Paulista)</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-bowl-food"></i> Referência Nacional em Lámen Autêntico</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Rua Dr. Rafael de Barros, 262 (pertinho da Paulista). Caldos encorpados e macarrão artesanal feito na casa. Entre na fila virtual pelo app Get In antes de sair do MASP!
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=JoJo+Ramen+Rua+Dr+Rafael+de+Barros+262+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • JoJo Ramen
+                        </a>
+                    </div>
+
+                    <!-- Opção Momo -->
+                    <div id="opt-sab-lamen-momo" class="opt-panel-sab-lamen option-panel hidden">
+                        <h3 class="text-lg font-bold text-white">Momo Lamen (Jardins / Pinheiros)</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-bowl-food"></i> Receita Tradicional & Gyoza Crocante</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Rua dos Pinheiros, 274 (acesso rápido pela Linha Amarela - Estação Fradique Coutinho). Famoso pelo Missô Lamen e chashu derretendo.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Momo+Lamen+Rua+dos+Pinheiros+274+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Momo Lamen
+                        </a>
+                    </div>
+
+                    <!-- Opção Kazu / Aska -->
+                    <div id="opt-sab-lamen-kazu" class="opt-panel-sab-lamen option-panel hidden">
+                        <h3 class="text-lg font-bold text-white">Lamen Kazu / Aska (Liberdade)</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-bowl-food"></i> Clássicos da Liberdade</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            <strong>Lamen Kazu</strong> (Rua Thomaz Gonzaga, 87) oferece ambiente tradicional e caldos ricos; <strong>Aska Lamen</strong> (Rua Galvão Bueno, 466) tem fila rápida e ótimo preço.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Lamen+Kazu+Rua+Thomaz+Gonzaga+87+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Lamen Kazu
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. Starbucks (COM OPÇÕES DE ROTA) -->
+            <article class="bg-gray-900 rounded-2xl border border-emerald-900/50 overflow-hidden shadow-lg transition-all" data-step="sab-6">
+                <div class="relative h-40 w-full">
+                    <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=800&q=80" alt="Starbucks Café" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-400 border border-emerald-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 14:40 - 15:10
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] uppercase tracking-wider font-bold text-emerald-400"><i class="fa-solid fa-sliders mr-1"></i> Escolha a Starbucks conforme seu almoço:</span>
+                    </div>
+
+                    <!-- Seletor de Starbucks -->
+                    <div class="grid grid-cols-2 gap-1.5 bg-gray-950 p-1 rounded-xl border border-gray-800 mb-3">
+                        <button onclick="selectOption('sab-starbucks', 'paulista', this)" class="opt-btn-sab-starbucks py-2 px-2 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 transition-all">
+                            Av. Paulista (Conj. Nacional)
+                        </button>
+                        <button onclick="selectOption('sab-starbucks', 'patio', this)" class="opt-btn-sab-starbucks py-2 px-2 rounded-lg text-[11px] font-bold text-gray-400 hover:text-white transition-all">
+                            Shopping Pátio Paulista
+                        </button>
+                    </div>
+
+                    <!-- Starbucks Paulista -->
+                    <div id="opt-sab-starbucks-paulista" class="opt-panel-sab-starbucks option-panel">
+                        <h3 class="text-lg font-bold text-white">Starbucks • Conjunto Nacional</h3>
+                        <p class="text-xs text-emerald-400 font-medium mb-2"><i class="fa-solid fa-mug-saucer"></i> Av. Paulista, 2073 • Pausa Pós-Almoço</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Ideal se você almoçou na região da Paulista/Jardins. Pegue seu café gelado ou quente e siga caminhando pela avenida rumo ao metrô.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Starbucks+Conjunto+Nacional+Avenida+Paulista+2073+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Starbucks Paulista
+                        </a>
+                    </div>
+
+                    <!-- Starbucks Pátio Paulista -->
+                    <div id="opt-sab-starbucks-patio" class="opt-panel-sab-starbucks option-panel hidden">
+                        <h3 class="text-lg font-bold text-white">Starbucks • Shopping Pátio Paulista</h3>
+                        <p class="text-xs text-emerald-400 font-medium mb-2"><i class="fa-solid fa-mug-saucer"></i> Rua Treze de Maio, 1947 • Caminho da Liberdade</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Estratégica se você almoçou na Liberdade ou no JoJo Ramen (Paraíso). Fica colada no Metrô Paraíso / Brigadeiro para seguir à tarde.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Starbucks+Shopping+Patio+Paulista+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Starbucks Pátio Paulista
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. Atração da Tarde (COM OPÇÕES A e B) -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="sab-7">
+                <div class="relative h-44 w-full">
+                    <img id="img-sab-tarde" src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80" alt="Atração da Tarde" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 15:15 - 17:30
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] uppercase tracking-wider font-bold text-purple-400"><i class="fa-solid fa-sliders mr-1"></i> Escolha o roteiro da tarde:</span>
+                    </div>
+
+                    <!-- Seletor Opção A / Opção B -->
+                    <div class="grid grid-cols-2 gap-1.5 bg-gray-950 p-1 rounded-xl border border-gray-800 mb-3">
+                        <button onclick="selectOption('sab-tarde', 'opA', this)" class="opt-btn-sab-tarde py-2 px-2 rounded-lg text-[11px] font-bold bg-red-500/20 text-red-400 border border-red-500/40 transition-all">
+                            Opção A: Língua Port. + Bom Retiro
+                        </button>
+                        <button onclick="selectOption('sab-tarde', 'opB', this)" class="opt-btn-sab-tarde py-2 px-2 rounded-lg text-[11px] font-bold text-gray-400 hover:text-white transition-all">
+                            Opção B: Ibirapuera + MAC USP
+                        </button>
+                    </div>
+
+                    <!-- Opção A -->
+                    <div id="opt-sab-tarde-opA" class="opt-panel-sab-tarde option-panel">
+                        <h3 class="text-lg font-bold text-white">Museu da Língua Portuguesa + Bom Retiro</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-landmark"></i> Estação da Luz • Interatividade & Cultura Coreana</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Direto pela Linha Amarela até a Estação da Luz. Museu super interativo com terraço panorâmico para o Jardim da Luz. Depois, caminhe pelas lojas e cafeterias coreanas do Bom Retiro (como a <em>Um Coffee Co.</em>).
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Museu+da+Lingua+Portuguesa+Praca+da+Luz+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Museu Língua Portuguesa
+                        </a>
+                    </div>
+
+                    <!-- Opção B -->
+                    <div id="opt-sab-tarde-opB" class="opt-panel-sab-tarde option-panel hidden">
+                        <h3 class="text-lg font-bold text-white">Parque Ibirapuera + Mirante MAC USP</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-tree"></i> Natureza & Terraço Panorâmico Gratuito</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Caminhada no parque mais famoso de SP seguida de subida ao terraço do <strong>MAC USP</strong> (bem em frente ao parque, entrada gratuita), com vista 360º do skyline no pôr do sol.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=MAC+USP+Avenida+Pedro+Alvares+Cabral+1301+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • MAC USP / Ibirapuera
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8. Noite Santa Cecília / Vila Buarque (COM OPÇÕES) -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="sab-8">
+                <div class="relative h-44 w-full">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80" alt="Boemia Santa Cecília" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 20:00 em diante
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+
+                <div class="p-4">
+                    <div class="bg-gray-950/60 p-2.5 rounded-xl border border-gray-800/80 mb-3 text-xs text-gray-400">
+                        <strong class="text-gray-200"><i class="fa-solid fa-bed text-amber-400 mr-1"></i> 18:00 - 19:30:</strong> Pausa estratégica para descanso e banho no Hotel Itamarati antes de sair.
+                    </div>
+
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] uppercase tracking-wider font-bold text-purple-400"><i class="fa-solid fa-sliders mr-1"></i> Escolha a noite na Santa Cecília / Vila Buarque:</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 bg-gray-950 p-1 rounded-xl border border-gray-800 mb-3">
+                        <button onclick="selectOption('sab-noite', 'holy', this)" class="opt-btn-sab-noite py-2 px-2 rounded-lg text-[11px] font-bold bg-red-500/20 text-red-400 border border-red-500/40 transition-all">
+                            Holy Burger
+                        </button>
+                        <button onclick="selectOption('sab-noite', 'bares', this)" class="opt-btn-sab-noite py-2 px-2 rounded-lg text-[11px] font-bold text-gray-400 hover:text-white transition-all">
+                            Bares Rua Fortunato
+                        </button>
+                    </div>
+
+                    <!-- Holy Burger -->
+                    <div id="opt-sab-noite-holy" class="opt-panel-sab-noite option-panel">
+                        <h3 class="text-lg font-bold text-white">Holy Burger (Vila Buarque)</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-burger"></i> Um dos Melhores Hambúrgueres de SP</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Rua Dr. Cesário Mota Júnior, 527 (a 8 minutos a pé do Hotel Itamarati!). Peça o famoso Pony Line e o pudim na latinha de sobremesa.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Holy+Burger+Rua+Dr+Cesario+Mota+Junior+527+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Holy Burger
+                        </a>
+                    </div>
+
+                    <!-- Bares Rua Fortunato -->
+                    <div id="opt-sab-noite-bares" class="opt-panel-sab-noite option-panel hidden">
+                        <h3 class="text-lg font-bold text-white">Polo Gastronômico Rua Fortunato & Jaguaribe</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-beer-mug-empty"></i> Boemia Descolada • Santa Cecília</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            A poucos quarteirões do hotel, o quarteirão mais animado do momento no centro, repleto de bares descontraídos, petiscos e música.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Rua+Fortunato+Santa+Cecilia+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Rua Fortunato
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- ================= DOMINGO ================= -->
+        <section id="content-domingo" class="tab-content hidden space-y-5">
+
+            <!-- Café da Manhã Hotel -->
+            <div class="bg-amber-500/10 p-3.5 rounded-2xl border border-amber-500/30 flex items-center gap-3">
+                <i class="fa-solid fa-mug-hot text-amber-400 text-xl"></i>
+                <div>
+                    <h4 class="text-xs font-bold text-white">08:00 - 09:00 • Café da Manhã no Hotel Itamarati</h4>
+                    <p class="text-[11px] text-gray-300">Incluso na diária. Aproveite com calma antes do passeio a pé.</p>
+                </div>
+            </div>
+
+            <!-- 1. Theatro Municipal -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="dom-1">
+                <div class="relative h-44 w-full">
+                    <img src="https://images.unsplash.com/photo-1580828343064-fde4fc206bc6?auto=format&fit=crop&w=800&q=80" alt="Theatro Municipal" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 09:15 - 10:00
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-bold text-white">Theatro Municipal de São Paulo</h3>
+                    <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-masks-theater"></i> Arquitetura Inspirada na Ópera de Paris</p>
+                    <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                        Apenas 6 minutos a pé do Hotel Itamarati. Admire a fachada monumental na Praça Ramos de Azevedo e o saguão histórico.
+                    </p>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Theatro+Municipal+de+Sao+Paulo+Praca+Ramos+de+Azevedo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                        <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Theatro Municipal
+                    </a>
+                </div>
+            </article>
+
+            <!-- 2. Galeria do Rock & Sesc 24 de Maio -->
+            <article class="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-lg transition-all" data-step="dom-2">
+                <div class="relative h-44 w-full">
+                    <img src="https://images.unsplash.com/photo-1543059080-f9b1272213d5?auto=format&fit=crop&w=800&q=80" alt="Mirante Sesc 24 de Maio" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+                    <div class="absolute top-3 left-3 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg text-[11px] font-bold text-amber-400 border border-amber-400/30">
+                        <i class="fa-regular fa-clock mr-1"></i> 10:00 - 11:15
+                    </div>
+                    <label class="absolute top-3 right-3 flex items-center gap-1.5 bg-gray-950/80 card-blur px-2.5 py-1 rounded-lg cursor-pointer text-xs border border-gray-700">
+                        <input type="checkbox" onchange="toggleCheck(this)" class="step-check accent-emerald-500 rounded h-4 w-4">
+                        <span class="text-xs font-semibold text-gray-300">Feito</span>
+                    </label>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] uppercase tracking-wider font-bold text-purple-400"><i class="fa-solid fa-sliders mr-1"></i> Paradas finais a 2 quadras:</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 bg-gray-950 p-1 rounded-xl border border-gray-800 mb-3">
+                        <button onclick="selectOption('dom-centro', 'sesc', this)" class="opt-btn-dom-centro py-2 px-2 rounded-lg text-[11px] font-bold bg-red-500/20 text-red-400 border border-red-500/40 transition-all">
+                            Mirante Sesc 24 de Maio
+                        </button>
+                        <button onclick="selectOption('dom-centro', 'galeria', this)" class="opt-btn-dom-centro py-2 px-2 rounded-lg text-[11px] font-bold text-gray-400 hover:text-white transition-all">
+                            Galeria do Rock
+                        </button>
+                    </div>
+
+                    <!-- Sesc 24 de Maio -->
+                    <div id="opt-dom-centro-sesc" class="opt-panel-dom-centro option-panel">
+                        <h3 class="text-lg font-bold text-white">Mirante do Sesc 24 de Maio</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-city"></i> Cobertura & Skyline do Centro • Gratuito</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Projeto de Paulo Mendes da Rocha a duas quadras do Theatro. Suba de elevador até o topo para ver a famosa piscina na cobertura e o panorama do Centro Histórico.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Sesc+24+de+Maio+Rua+24+de+Maio+109+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Sesc 24 de Maio
+                        </a>
+                    </div>
+
+                    <!-- Galeria do Rock -->
+                    <div id="opt-dom-centro-galeria" class="opt-panel-dom-centro option-panel hidden">
+                        <h3 class="text-lg font-bold text-white">Galeria do Rock & Largo do Paissandu</h3>
+                        <p class="text-xs text-amber-400 font-medium mb-2"><i class="fa-solid fa-guitar"></i> Cultura Urbana & Lojas Icônicas</p>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                            Bem ao lado do Theatro Municipal. Patrimônio cultural da cidade com andares dedicados a discos de vinil, camisetas, skate e arte urbana.
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Galeria+do+Rock+Avenida+Sao+Joao+439+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center w-full gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-location-arrow"></i> Seguir com GPS • Galeria do Rock
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Check-out -->
+            <div class="bg-gradient-to-r from-red-500/20 via-amber-500/20 to-emerald-500/20 p-4 rounded-2xl border border-amber-500/30 text-center">
+                <i class="fa-solid fa-flag-checkered text-amber-400 text-2xl mb-1"></i>
+                <h4 class="text-sm font-bold text-white">11:30 - 12:00 • Check-out no Hotel Itamarati</h4>
+                <p class="text-xs text-gray-300 mt-1 mb-3">Retorno rápido a pé pela Av. Vieira de Carvalho para pegar as malas e voltar para casa!</p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Itamarati+Av+Vieira+de+Carvalho+Sao+Paulo" target="_blank" class="inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-amber-400 font-semibold py-2 px-4 rounded-xl text-xs border border-amber-500/40">
+                    <i class="fa-solid fa-location-arrow"></i> GPS de Volta ao Hotel Itamarati
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Bottom Floating Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-gray-950/95 card-blur border-t border-gray-800 p-3 z-50">
+        <div class="max-w-xl mx-auto flex items-center justify-between px-2">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Itamarati+Av+Vieira+de+Carvalho+Sao+Paulo" target="_blank" class="flex items-center gap-2 text-xs group">
+                <div class="bg-amber-500/20 p-2 rounded-lg text-amber-400 border border-amber-500/30 group-hover:bg-amber-500/30">
+                    <i class="fa-solid fa-hotel"></i>
+                </div>
+                <div>
+                    <span class="text-gray-400 block text-[10px] uppercase font-bold">Voltar para Base</span>
+                    <span class="text-white font-bold group-hover:text-amber-400 transition">GPS Hotel Itamarati</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <button onclick="resetProgress()" title="Zerar progresso" class="bg-gray-900 text-gray-400 p-2.5 rounded-xl border border-gray-800 text-xs hover:text-red-400">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-gray-800 text-gray-200 px-3 py-2.5 rounded-xl border border-gray-700 text-xs font-semibold hover:bg-gray-700">
+                    <i class="fa-solid fa-arrow-up mr-1"></i> Topo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script JavaScript com Persistência LocalStorage -->
+    <script>
+        // Alternar Abas de Dias
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-red-500/50', 'bg-red-500/20', 'text-red-400');
+                btn.classList.add('border-gray-800', 'bg-gray-900', 'text-gray-400');
+            });
+
+            document.getElementById('content-' + tab).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tab);
+            activeBtn.classList.remove('border-gray-800', 'bg-gray-900', 'text-gray-400');
+            activeBtn.classList.add('border-red-500/50', 'bg-red-500/20', 'text-red-400');
+            localStorage.setItem('sp_dez26_tab', tab);
+        }
+
+        // Alternar Opções dentro dos Cards (Lámen, Starbucks, Tarde, Jantar, etc.)
+        function selectOption(group, optionKey, btnElement) {
+            // Esconde todos os painéis do grupo
+            document.querySelectorAll('.opt-panel-' + group).forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // Mostra o painel selecionado
+            const targetPanel = document.getElementById('opt-' + group + '-' + optionKey);
+            if (targetPanel) targetPanel.classList.remove('hidden');
+
+            // Atualiza estilos dos botões do grupo
+            const isGreen = group === 'sab-starbucks';
+            const activeClasses = isGreen 
+                ? ['bg-emerald-500/20', 'text-emerald-400', 'border', 'border-emerald-500/40']
+                : ['bg-red-500/20', 'text-red-400', 'border', 'border-red-500/40'];
+
+            document.querySelectorAll('.opt-btn-' + group).forEach(btn => {
+                btn.classList.remove('bg-red-500/20', 'text-red-400', 'border', 'border-red-500/40', 'bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/40');
+                btn.classList.add('text-gray-400');
+            });
+
+            btnElement.classList.remove('text-gray-400');
+            btnElement.classList.add(...activeClasses);
+
+            // Salva escolha no navegador do celular
+            const savedOpts = JSON.parse(localStorage.getItem('sp_dez26_opts') || '{}');
+            savedOpts[group] = optionKey;
+            localStorage.setItem('sp_dez26_opts', JSON.stringify(savedOpts));
+        }
+
+        // Marcar passo como concluído
+        function toggleCheck(checkbox) {
+            const article = checkbox.closest('article');
+            const stepId = article.getAttribute('data-step');
+            
+            if (checkbox.checked) {
+                article.classList.add('opacity-55', 'border-emerald-500/40');
+            } else {
+                article.classList.remove('opacity-55', 'border-emerald-500/40');
+            }
+
+            const savedSteps = JSON.parse(localStorage.getItem('sp_dez26_steps') || '{}');
+            savedSteps[stepId] = checkbox.checked;
+            localStorage.setItem('sp_dez26_steps', JSON.stringify(savedSteps));
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.step-check');
+            const total = checkboxes.length;
+            let checked = 0;
+            checkboxes.forEach(cb => { if (cb.checked) checked++; });
+            const percentage = Math.round((checked / total) * 100);
+            
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = `${percentage}% (${checked}/${total})`;
+        }
+
+        function resetProgress() {
+            if(confirm('Deseja desmarcar todos os itens concluídos?')) {
+                localStorage.removeItem('sp_dez26_steps');
+                document.querySelectorAll('.step-check').forEach(cb => {
+                    cb.checked = false;
+                    cb.closest('article').classList.remove('opacity-55', 'border-emerald-500/40');
+                });
+                updateProgress();
+            }
+        }
+
+        // Restaura estado salvo ao abrir a página
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTab = localStorage.getItem('sp_dez26_tab');
+            if (savedTab) switchTab(savedTab);
+
+            const savedSteps = JSON.parse(localStorage.getItem('sp_dez26_steps') || '{}');
+            document.querySelectorAll('article[data-step]').forEach(article => {
+                const stepId = article.getAttribute('data-step');
+                if (savedSteps[stepId]) {
+                    const cb = article.querySelector('.step-check');
+                    cb.checked = true;
+                    article.classList.add('opacity-55', 'border-emerald-500/40');
+                }
+            });
+            updateProgress();
+
+            const savedOpts = JSON.parse(localStorage.getItem('sp_dez26_opts') || '{}');
+            Object.entries(savedOpts).forEach(([group, key]) => {
+                const buttons = document.querySelectorAll('.opt-btn-' + group);
+                buttons.forEach(btn => {
+                    if (btn.getAttribute('onclick').includes(`'${key}'`)) {
+                        selectOption(group, key, btn);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
